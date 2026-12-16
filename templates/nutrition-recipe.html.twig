@@ -1,0 +1,10 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+    {{ page.content|raw }}
+    {{ nutrition_panel() }}
+    {% set data = nutrition_schema() %}
+    {% if data %}
+        <script type="application/ld+json">{{ {'@context': 'https://schema.org', '@type': 'Recipe', 'name': page.title, 'nutrition': data}|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP'))|raw }}</script>
+    {% endif %}
+{% endblock %}

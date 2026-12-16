@@ -1,0 +1,37 @@
+{% set rows = nutrition.rows %}
+{% set has_percent = false %}
+{% for row in rows %}{% if row.percent is not null %}{% set has_percent = true %}{% endif %}{% endfor %}
+<table class="nutrition-panel">
+  <caption>{{ caption|e }}{% if nutrition.serving %} ({{ nutrition.serving|e }}){% endif %}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Nutrient</th>
+      <th scope="col">Amount</th>
+      {% if has_percent %}<th scope="col"><abbr title="Percent Daily Value">% DV</abbr>*</th>{% endif %}
+
+    </tr>
+  </thead>
+  <tbody>
+    {% if nutrition.calories is not null %}
+    <tr>
+      <th scope="row">Calories</th>
+      <td>{{ nutrition.format(nutrition.calories) }}</td>
+      {% if has_percent %}<td></td>{% endif %}
+
+    </tr>
+    {% endif %}
+    {% for row in rows %}
+    <tr data-indent="{{ row.indent }}">
+      <th scope="row">{{ row.label|e }}</th>
+      <td>{{ row.amount|e }}</td>
+      {% if has_percent %}<td>{{ row.percent|e }}</td>{% endif %}
+
+    </tr>
+    {% endfor %}
+  </tbody>
+  {% if has_percent %}
+  <tfoot>
+    <tr><td colspan="3">* Percent Daily Values are based on a 2,000 calorie diet.</td></tr>
+  </tfoot>
+  {% endif %}
+</table>

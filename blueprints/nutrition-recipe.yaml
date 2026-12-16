@@ -1,0 +1,135 @@
+title: Recipe with nutrition
+'@extends':
+  type: default
+  context: blueprints://pages
+
+form:
+  fields:
+    tabs:
+      type: tabs
+      fields:
+        nutrition:
+          type: tab
+          title: Nutrition
+          fields:
+            header.nutrition.basis:
+              type: select
+              label: The numbers are for
+              default: serving
+              options:
+                serving: One serving
+                recipe: The whole recipe
+            header.nutrition.serving:
+              type: text
+              label: Serving size
+              placeholder: 1 bowl (250 g)
+            header.nutrition.servings:
+              type: number
+              label: Servings in the recipe
+              help: Needed when the numbers are for the whole recipe
+              validate:
+                min: 1
+            header.nutrition.calories:
+              type: number
+              label: Calories
+              validate:
+                min: 0
+                step: any
+            header.nutrition.fat:
+              type: number
+              label: Total fat
+              append: g
+              validate:
+                min: 0
+                step: any
+            header.nutrition.saturatedfat:
+              type: number
+              label: Saturated fat
+              append: g
+              validate:
+                min: 0
+                step: any
+            header.nutrition.transfat:
+              type: number
+              label: Trans fat
+              append: g
+              validate:
+                min: 0
+                step: any
+            header.nutrition.cholesterol:
+              type: number
+              label: Cholesterol
+              append: mg
+              validate:
+                min: 0
+                step: any
+            header.nutrition.sodium:
+              type: number
+              label: Sodium
+              append: mg
+              validate:
+                min: 0
+                step: any
+            header.nutrition.carbohydrate:
+              type: number
+              label: Total carbohydrate
+              append: g
+              validate:
+                min: 0
+                step: any
+            header.nutrition.fiber:
+              type: number
+              label: Dietary fiber
+              append: g
+              validate:
+                min: 0
+                step: any
+            header.nutrition.sugars:
+              type: number
+              label: Total sugars
+              append: g
+              validate:
+                min: 0
+                step: any
+            header.nutrition.addedsugars:
+              type: number
+              label: Added sugars
+              append: g
+              validate:
+                min: 0
+                step: any
+            header.nutrition.protein:
+              type: number
+              label: Protein
+              append: g
+              validate:
+                min: 0
+                step: any
+            header.nutrition.vitamind:
+              type: number
+              label: Vitamin D
+              append: mcg
+              validate:
+                min: 0
+                step: any
+            header.nutrition.calcium:
+              type: number
+              label: Calcium
+              append: mg
+              validate:
+                min: 0
+                step: any
+            header.nutrition.iron:
+              type: number
+              label: Iron
+              append: mg
+              validate:
+                min: 0
+                step: any
+            header.nutrition.potassium:
+              type: number
+              label: Potassium
+              append: mg
+              validate:
+                min: 0
+                step: any
