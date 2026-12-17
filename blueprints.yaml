@@ -1,7 +1,7 @@
 name: Nutrition Panel
 slug: nutrition-panel
 type: plugin
-version: 1.0.0
+version: 1.0.1
 description: Nutrition facts for recipe pages, with percent Daily Values and schema.org data.
 icon: table
 author:

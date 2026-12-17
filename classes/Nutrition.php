@@ -39,8 +39,8 @@ class Nutrition
 
     public function __construct(array $values, bool $total = false)
     {
-        $this->serving  = trim((string)($values['serving'] ?? ''));
-        $this->servings = trim((string)($values['servings'] ?? ''));
+        $this->serving  = self::text($values['serving'] ?? null);
+        $this->servings = self::text($values['servings'] ?? null);
 
         // With $total the numbers describe the whole recipe, not one serving.
         $divisor = 1.0;
@@ -64,9 +64,18 @@ class Nutrition
         $this->amounts = $amounts;
     }
 
-    /** Accepts 1.5, "1.5" and "1,5"; empty, negative or other text gives null. */
+    /** Lists and maps in the page header are skipped, not cast to a string. */
+    private static function text(mixed $value): string
+    {
+        return is_scalar($value) ? trim((string)$value) : '';
+    }
+
+    /** Accepts 1.5, "1.5" and "1,5"; empty, negative, other text or a list gives null. */
     public static function number(mixed $value): float|null
     {
+        if (!is_scalar($value)) {
+            return null;
+        }
         $value = str_replace(',', '.', trim((string)$value));
         return is_numeric($value) && $value >= 0 ? (float)$value : null;
     }
